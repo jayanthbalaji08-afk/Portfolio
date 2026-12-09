@@ -114,7 +114,7 @@ export default function ProjectDetail({ index, onClose }: { index: number; onClo
                   <ul className="space-y-1.5 text-[15px] text-slate-300">{pr.features.map((f) => <li key={f} className="flex gap-2"><span className="text-cyan2">▸</span>{f}</li>)}</ul>
                 </div>
               )}
-              {!pr.hideMedia && <div>
+              {(!pr.hideMedia || pr.images.length > 0) && <div>
                 <div className="label mb-2">Project images</div>
                 {pr.images.length ? (
                   <div className="grid grid-cols-2 gap-2">{pr.images.map((s) => <img key={s} src={s} alt={pr.title} loading="lazy" className="rounded border border-white/10" />)}</div>
