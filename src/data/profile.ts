@@ -119,6 +119,7 @@ export const projects: Project[] = [
       'Web control panel and live person dashboard',
     ],
     images: [
+      `${import.meta.env.BASE_URL}projects/rescue-quad/drone.jpg`,
       `${import.meta.env.BASE_URL}projects/rescue-quad/dashboard.png`,
       `${import.meta.env.BASE_URL}projects/rescue-quad/control_panel.png`,
       `${import.meta.env.BASE_URL}projects/rescue-quad/camera_lidar_overlay.jpg`,
