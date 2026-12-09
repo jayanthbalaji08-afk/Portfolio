@@ -9,7 +9,7 @@ export const profile = {
   fullName: 'Jayanth Balaji M C',
   role: 'Electronics and Communication Engineering',
   intro:
-    'Engineering student building hardware that works outside the datasheet — embedded firmware, custom PCBs, robots and drones.',
+    'Engineering student building hardware that works outside the datasheet — custom PCBs, robots and drones.',
   degree: 'B.E. Electronics and Communication Engineering',
   institution: 'Kumaraguru College of Technology',
   interests: [
