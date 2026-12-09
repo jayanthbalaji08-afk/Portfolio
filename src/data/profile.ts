@@ -48,7 +48,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'aeroresq',
-    title: 'AeroResQ',
+    title: 'Autonomous VTOL',
     short: 'Autonomous VTOL Search and Rescue Drone',
     description: 'Autonomous VTOL drone built for search and rescue missions.',
     tech: [],
