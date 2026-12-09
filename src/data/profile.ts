@@ -123,7 +123,7 @@ export const projects: Project[] = [
       `${import.meta.env.BASE_URL}projects/rescue-quad/control_panel.png`,
       `${import.meta.env.BASE_URL}projects/rescue-quad/camera_lidar_overlay.jpg`,
     ],
-    github: 'https://github.com/jayanthbalaji08-afk/vtol-drone-perception',
+    github: 'https://github.com/jayanthbalaji08-afk/-Autonomous-quad-drone',
     docs: '',
     hideMedia: true,
   },
