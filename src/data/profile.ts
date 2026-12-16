@@ -41,6 +41,7 @@ export type Project = {
   features?: string[]
   howItWorks?: string[]
   hideMedia?: boolean // hide images/links blocks when there are none
+  boards?: Project[] // a collection page: each entry opens as its own board page
 }
 
 // Only facts implied by each project title are pre-filled.
@@ -152,38 +153,53 @@ export const projects: Project[] = [
   },
   {
     id: 'pcb',
-    title: 'Custom STM32 Flight Controller PCB',
-    short: 'A 50 x 50 mm, 4-layer flight controller built around the STM32H743, designed in KiCad',
+    title: 'Custom PCB Designs',
+    short: 'My board designs, each with its own page',
     description:
-      'I designed a custom flight controller board from scratch. It is built around the STM32H743VIT6 and carries its own MPU-6000 IMU, BMP280 barometer, microSD black box, USB-C and an on-board 5 V / 9 V BEC, so no separate power board is needed. I drew the schematics across eight sheets, laid out and routed the 4-layer board, and generated the fabrication files. The board has not been assembled or flight-tested yet.',
-    role: 'I did the whole design myself: schematic, component selection, 4-layer PCB layout and routing, and fabrication outputs.',
-    tech: ['KiCad 9', 'STM32H743 (Cortex-M7)', '4-layer PCB layout', 'SPI / I2C / UART / USB', 'Power design (buck BEC)'],
-    hardware: [
-      'STM32H743VIT6 (LQFP-100)',
-      'MPU-6000 IMU',
-      'BMP280 barometer',
-      'microSD socket (black box logging)',
-      'USB-C with USBLC6-2SC6 ESD protection',
-      '2x AP63200 buck converters (5 V and 9 V BEC, 2 A)',
-      'AP7361C-33E 3.3 V regulator',
-      'JST-SH connectors: ESC, VTX, GPS, telemetry, receiver, lidar, SWD',
-    ],
-    features: [
-      '50 x 50 mm, 4 layers, 130 components, 4 mounting holes',
-      'UART 1, 3, 4, 6 and 8, I2C1 and SWD programming header',
-      'Eight-pin ESC connector and three servo PWM outputs (S9-S11)',
-      'GPS, telemetry, receiver, VTX and lidar / optical sensor ports',
-      'Buzzer and addressable LED strip outputs',
-      'Final DRC: 0 unconnected items (silkscreen warnings only)',
-    ],
-    images: [
-      `${import.meta.env.BASE_URL}projects/pcb/fc-iso.jpg`,
-      `${import.meta.env.BASE_URL}projects/pcb/fc-top.jpg`,
-      `${import.meta.env.BASE_URL}projects/pcb/fc-bottom.jpg`,
-    ],
-    github: 'https://github.com/jayanthbalaji08-afk/STM32-Flight-Controller',
+      'All of the circuit boards I have designed, collected in one place. Open a board to see its renders, specifications, hardware and source files. New boards are added here as I finish them.',
+    tech: ['KiCad'],
+    hardware: [],
+    images: [],
+    github: '',
     docs: '',
     hideMedia: true,
+    boards: [
+      {
+        id: 'stm32-fc',
+        title: 'Custom STM32 Flight Controller PCB',
+        short: 'A 50 x 50 mm, 4-layer flight controller built around the STM32H743, designed in KiCad',
+        description:
+          'I designed a custom flight controller board from scratch. It is built around the STM32H743VIT6 and carries its own MPU-6000 IMU, BMP280 barometer, microSD black box, USB-C and an on-board 5 V / 9 V BEC, so no separate power board is needed. I drew the schematics across eight sheets, laid out and routed the 4-layer board, and generated the fabrication files. The board has not been assembled or flight-tested yet.',
+        role: 'I did the whole design myself: schematic, component selection, 4-layer PCB layout and routing, and fabrication outputs.',
+        tech: ['KiCad 9', 'STM32H743 (Cortex-M7)', '4-layer PCB layout', 'SPI / I2C / UART / USB', 'Power design (buck BEC)'],
+        hardware: [
+          'STM32H743VIT6 (LQFP-100)',
+          'MPU-6000 IMU',
+          'BMP280 barometer',
+          'microSD socket (black box logging)',
+          'USB-C with USBLC6-2SC6 ESD protection',
+          '2x AP63200 buck converters (5 V and 9 V BEC, 2 A)',
+          'AP7361C-33E 3.3 V regulator',
+          'JST-SH connectors: ESC, VTX, GPS, telemetry, receiver, lidar, SWD',
+        ],
+        features: [
+          '50 x 50 mm, 4 layers, 130 components, 4 mounting holes',
+          'UART 1, 3, 4, 6 and 8, I2C1 and SWD programming header',
+          'Eight-pin ESC connector and three servo PWM outputs (S9-S11)',
+          'GPS, telemetry, receiver, VTX and lidar / optical sensor ports',
+          'Buzzer and addressable LED strip outputs',
+          'Final DRC: 0 unconnected items (silkscreen warnings only)',
+        ],
+        images: [
+          `${import.meta.env.BASE_URL}projects/pcb/fc-iso.jpg`,
+          `${import.meta.env.BASE_URL}projects/pcb/fc-top.jpg`,
+          `${import.meta.env.BASE_URL}projects/pcb/fc-bottom.jpg`,
+        ],
+        github: 'https://github.com/jayanthbalaji08-afk/STM32-Flight-Controller',
+        docs: '',
+        hideMedia: true,
+      },
+    ],
   },
 ]
 
