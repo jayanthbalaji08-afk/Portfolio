@@ -3,6 +3,8 @@ import { view, orb, detectLite, hasWebGL } from './lib/state'
 import { Fallback, Footer, Loader, Nav, OrbitBar } from './components/Chrome'
 import { About, Contact, Home, Projects, Skills, useScrollProgress } from './components/Sections'
 import ProjectDetail from './components/ProjectDetail'
+import PcbPage from './components/PcbPage'
+import { projects } from './data/profile'
 
 const Workshop = lazy(() => import('./scenes/Workshop'))
 
@@ -17,6 +19,7 @@ export default function App() {
   const [lite] = useState(() => { const l = detectLite(); view.lite = l; return l })
   const [ready, setReady] = useState(false)
   const [sel, setSel] = useState(-1)
+  const [board, setBoard] = useState(-1)
   useScrollProgress()
 
   useEffect(() => { const t = setTimeout(() => setReady(true), 1800); return () => clearTimeout(t) }, [])
@@ -32,7 +35,9 @@ export default function App() {
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   }, [orbit])
-  const close = useCallback(() => { view.selected = -1; view.paused = false; setSel(-1) }, [])
+  const close = useCallback(() => { view.selected = -1; view.paused = false; setSel(-1); setBoard(-1) }, [])
+  const backToBoards = useCallback(() => setBoard(-1), [])
+  const coll = sel >= 0 ? projects[sel].boards : undefined
 
   return (
     <>
@@ -54,7 +59,12 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <ProjectDetail index={sel} onClose={close} />
+      <PcbPage project={coll && board < 0 ? projects[sel] : null} onClose={close} onOpenBoard={setBoard} />
+      {coll ? (
+        <ProjectDetail project={board >= 0 ? coll[board] : null} label={`Board ${String(board + 1).padStart(2, '0')}`} onClose={backToBoards} />
+      ) : (
+        <ProjectDetail project={sel >= 0 ? projects[sel] : null} label={`Project ${String(sel + 1).padStart(2, '0')}`} onClose={close} />
+      )}
     </>
   )
 }

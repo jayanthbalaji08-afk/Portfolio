@@ -2,11 +2,12 @@ import { Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Bounds, Environment, Lightformer, OrbitControls, useGLTF } from '@react-three/drei'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ChevronRight, ExternalLink, FileText, X, ImageIcon } from 'lucide-react'
+import { ExternalLink, FileText, X, ImageIcon } from 'lucide-react'
 import { Github } from './icons'
 import * as THREE from 'three'
-import { projects, type Project } from '../data/profile'
+import type { Project } from '../data/profile'
 import { projectModels } from '../scenes/models'
+import RealBoard from '../scenes/RealBoard'
 
 function Glb({ url }: { url: string }) {
   const { scene } = useGLTF(url)
@@ -24,7 +25,7 @@ function Model({ id }: { id: string }) {
       .catch(() => {})
     return () => { live = false }
   }, [id])
-  const Proc = projectModels[id]
+  const Proc = id === 'stm32-fc' ? RealBoard : projectModels[id]
   return glb ? <Glb url={glb} /> : <Proc />
 }
 
@@ -49,11 +50,8 @@ function LinkBtn({ href, icon, children }: { href: string; icon: React.ReactNode
   )
 }
 
-export default function ProjectDetail({ index, onClose }: { index: number; onClose: () => void }) {
-  const pr = index >= 0 ? projects[index] : null
-  const [bi, setBi] = useState<number | null>(null)
-  useEffect(() => { setBi(null) }, [index])
-  const cur = (pr && pr.boards && bi !== null ? pr.boards[bi] : pr) as Project
+export default function ProjectDetail({ project: pr, label, onClose }: { project: Project | null; label: string; onClose: () => void }) {
+  const cur = pr as Project
   useEffect(() => {
     if (!pr) return
     const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -92,10 +90,7 @@ export default function ProjectDetail({ index, onClose }: { index: number; onClo
           <motion.div className="glass flex-1 overflow-y-auto border-0 border-t p-6 md:max-w-[520px] md:border-l md:border-t-0 md:p-9"
             initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.1, duration: 0.4 }}>
             <button onClick={onClose} aria-label="Close project" className="btn btn-ghost !p-2 absolute right-4 top-4 z-10"><X size={18} /></button>
-            {pr!.boards && bi !== null && (
-              <button onClick={() => setBi(null)} className="btn btn-ghost mb-4 !px-3 !py-1.5 text-sm"><ArrowLeft size={14} /> All boards</button>
-            )}
-            <div className="label">{pr!.boards && bi !== null ? `Board ${String(bi + 1).padStart(2, '0')}` : `Project ${String(index + 1).padStart(2, '0')}`}</div>
+            <div className="label">{label}</div>
             <h2 className="mt-2 text-2xl font-semibold leading-tight text-white md:text-3xl">{cur.title}</h2>
             <p className="mt-1 text-sm text-cyan2">{cur.short}</p>
             <p className="mt-5 text-[15px] leading-relaxed text-slate-300">{cur.description}</p>
@@ -105,26 +100,7 @@ export default function ProjectDetail({ index, onClose }: { index: number; onClo
                 <p className="text-[15px] leading-relaxed text-slate-100">{cur.role}</p>
               </div>
             )}
-            {pr!.boards && bi === null && (
-              <div className="mt-7">
-                <div className="label mb-3">Boards ({pr!.boards.length})</div>
-                <div className="space-y-3">
-                  {pr!.boards.map((b, n) => (
-                    <button key={b.id} onClick={() => setBi(n)} className="group flex w-full gap-4 rounded-lg border border-white/10 bg-white/[0.03] p-3 text-left transition hover:border-cyan2/60 hover:bg-cyan2/[0.06]">
-                      {b.images[0] && <img src={b.images[0]} alt={b.title} className="h-24 w-24 shrink-0 rounded object-cover" />}
-                      <div className="min-w-0 flex-1">
-                        <div className="font-mono text-xs text-cyan2">{String(n + 1).padStart(2, '0')}</div>
-                        <div className="text-[15px] font-semibold leading-snug text-white">{b.title}</div>
-                        <div className="mt-1 text-sm leading-snug text-slate-400">{b.short}</div>
-                      </div>
-                      <ChevronRight size={18} className="mt-1 shrink-0 text-slate-500 transition group-hover:text-cyan2" />
-                    </button>
-                  ))}
-                  <div className="flex h-16 items-center justify-center rounded-lg border border-dashed border-white/15 text-sm text-slate-500">More boards will be added here</div>
-                </div>
-              </div>
-            )}
-            <div className={`mt-7 space-y-6 ${pr!.boards && bi === null ? 'hidden' : ''}`}>
+            <div className="mt-7 space-y-6">
               {(cur.tech.length > 0 || !cur.hideMedia) && <Field title="Technologies" items={cur.tech} empty="To be added." />}
               {(cur.hardware.length > 0 || !cur.hideMedia) && <Field title="Hardware components" items={cur.hardware} empty="To be added." />}
               {cur.howItWorks && (
