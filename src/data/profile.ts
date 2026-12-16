@@ -38,6 +38,7 @@ export type Project = {
   github: string
   docs: string
   role?: string // your contribution
+  tag?: string // short name shown on the pedestal
   features?: string[]
   howItWorks?: string[]
   hideMedia?: boolean // hide images/links blocks when there are none
@@ -166,6 +167,7 @@ export const projects: Project[] = [
     boards: [
       {
         id: 'stm32-fc',
+        tag: 'Flight Controller',
         title: 'Custom STM32 Flight Controller PCB',
         short: 'A 50 x 50 mm, 4-layer flight controller built around the STM32H743, designed in KiCad',
         description:
