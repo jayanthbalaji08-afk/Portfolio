@@ -201,6 +201,37 @@ export const projects: Project[] = [
         docs: '',
         hideMedia: true,
       },
+      {
+        id: 'buck-5v',
+        tag: '5V 3A Buck',
+        title: '5 V 3 A Buck Converter PCB',
+        short: 'A tiny 30.6 x 11.2 mm buck converter that steps 7-25 V down to 5 V at up to 3 A, designed in KiCad',
+        description:
+          'I designed a compact step-down power board around the AP63300 synchronous buck regulator. It takes 7-25 V on one JST-XH connector and delivers a regulated 5 V at up to 3 A on another. A 158 k / 30.1 k feedback divider sets the output voltage, and a 6.8 uH inductor with 10 uF input and 2x 22 uF output capacitors completes the power stage. I drew the schematic, laid out and routed the 2-layer board and generated the fabrication files. The board has not been assembled or tested yet.',
+        role: 'I did the whole design myself: schematic, component selection, 2-layer PCB layout and routing, and fabrication outputs.',
+        tech: ['KiCad 9', 'Buck converter design', '2-layer PCB layout', 'Power electronics'],
+        hardware: [
+          'AP63300WU-7 synchronous buck regulator',
+          '6.8 uH power inductor (Sunlord SWPA5040S)',
+          '10 uF input and 2x 22 uF output capacitors',
+          '158 k / 30.1 k feedback divider (5 V output)',
+          '2x JST-XH 2-pin connectors (input and output)',
+        ],
+        features: [
+          '7-25 V input, regulated 5 V output at up to 3 A',
+          '30.6 x 11.2 mm, 2 layers, 11 components',
+          'Input and output on keyed JST-XH connectors',
+          'Final DRC: 0 violations, 0 unconnected items',
+        ],
+        images: [
+          `${import.meta.env.BASE_URL}projects/pcb/buck-iso.jpg`,
+          `${import.meta.env.BASE_URL}projects/pcb/buck-top.jpg`,
+          `${import.meta.env.BASE_URL}projects/pcb/buck-bottom.jpg`,
+        ],
+        github: 'https://github.com/jayanthbalaji08-afk/Buck-Converter-5V-3A',
+        docs: '',
+        hideMedia: true,
+      },
     ],
   },
 ]

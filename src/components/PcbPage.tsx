@@ -55,7 +55,7 @@ function BoardPedestal({ n, board, x, hot, onHover, onOpen }: { n: number; board
       <group ref={lift}>
         <Float speed={1.5} floatIntensity={0.5} rotationIntensity={0.1} floatingRange={[0, 0.25]}>
           <group position={[0, 1.15, 0]} rotation={[0.28, 0, 0]}>
-            <group ref={g}><RealBoard /></group>
+            <group ref={g}><RealBoard id={board.id} /></group>
           </group>
         </Float>
       </group>

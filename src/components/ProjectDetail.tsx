@@ -7,7 +7,7 @@ import { Github } from './icons'
 import * as THREE from 'three'
 import type { Project } from '../data/profile'
 import { projectModels } from '../scenes/models'
-import RealBoard from '../scenes/RealBoard'
+import RealBoard, { isRealBoard } from '../scenes/RealBoard'
 
 function Glb({ url }: { url: string }) {
   const { scene } = useGLTF(url)
@@ -25,8 +25,10 @@ function Model({ id }: { id: string }) {
       .catch(() => {})
     return () => { live = false }
   }, [id])
-  const Proc = id === 'stm32-fc' ? RealBoard : projectModels[id]
-  return glb ? <Glb url={glb} /> : <Proc />
+  if (glb) return <Glb url={glb} />
+  if (isRealBoard(id)) return <RealBoard id={id} />
+  const Proc = projectModels[id]
+  return <Proc />
 }
 
 function Field({ title, items, empty }: { title: string; items: string[]; empty: string }) {
