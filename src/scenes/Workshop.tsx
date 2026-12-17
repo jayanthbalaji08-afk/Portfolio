@@ -170,7 +170,7 @@ function About({ lite }: { lite: boolean }) {
   )
 }
 
-const shortNames = ['Autonomous VTOL', 'PID Robot', 'Door Lock', 'Rescue Quad', 'Maze Robot', 'Flight Controller']
+const shortNames = ['Autonomous VTOL', 'PID Robot', 'Door Lock', 'Rescue Quad', 'Maze Robot', 'Custom PCBs']
 
 function Pedestal({ i, onSelect }: { i: number; onSelect: (i: number) => void }) {
   const g = useRef<THREE.Group>(null!)
